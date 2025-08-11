@@ -1,0 +1,56 @@
+{{define "layout_curso"}}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Titulo}} - Escola Técnica Rezende-Rammel</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+
+    <header id="main-header">
+        {{template "header.html" .}}
+    </header>
+
+    <main>
+        {{block "content" .}}
+        {{end}}
+    </main>
+
+    <footer id="main-footer">
+        {{template "footer.html" .}}
+    </footer>
+
+    <a href="https://wa.me/5521981740512?text=Ol%C3%A1,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20escola%20e%20os%20cursos" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div id="welcome-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button id="close-popup" class="popup-close">&times;</button>
+            <img src="https://www.etrr.tec.br/img/faixada.jpg" alt="Faixada da Escola Técnica Rezende-Rammel">
+            <div class="popup-footer">
+                <a href="/cursos" class="popup-button">Saiba Mais</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/public/js/main.js"></script>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // ANIMAÇÃO AJUSTADA PARA MELHOR PERFORMANCE
+        AOS.init({
+            duration: 600,
+            once: true,
+            disable: 'mobile'
+        });
+    </script>
+
+</body>
+</html>
+{{end}}

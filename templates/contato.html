@@ -1,0 +1,75 @@
+{{define "content"}}
+<section class="page-header">
+    <div class="container">
+        <h1>Fale Conosco</h1>
+        <p>Estamos à sua disposição. Envie sua mensagem ou venha nos visitar.</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-form-wrapper">
+                <form action="/enviar-contato" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Curso de interesse</label>
+                        <select id="interest" name="interest">
+                            <option value="Ainda não sei">Ainda não sei</option>
+                            <option value="Administração">Administração</option>
+                            <option value="Automação Industrial">Automação Industrial</option>
+                            <option value="Eletrônica">Eletrônica</option>
+                            <option value="Eletrotécnica">Eletrotécnica</option>
+                            <option value="Informática">Informática</option>
+                            <option value="Mecânica">Mecânica</option>
+                            <option value="Mecatrônica">Mecatrônica</option>
+                            <option value="Petróleo e Gás">Petróleo e Gás</option>
+                            <option value="Química">Química</option>
+                            <option value="Segurança do Trabalho">Segurança do Trabalho</option>
+                            <option value="Telecomunicações">Telecomunicações</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Enviar mensagem</button>
+                </form>
+            </div>
+            <div class="contact-info-wrapper">
+                <h4>Informações de contato</h4>
+                <div class="info-block">
+                    <p><strong>Endereço</strong></p>
+                    <p>Rua Lins de Vasconcelos, 542<br>Rio de Janeiro - RJ, 20710-130</p>
+                </div>
+                <div class="info-block">
+                    <p><strong>Telefone</strong></p>
+                    <p>(21) 99714-0312 ou (21) 98122-8642</p>
+                </div>
+                <div class="info-block">
+                    <p><strong>Email</strong></p>
+                    <p>secretaria@etrr.tec.br</p>
+                </div>
+                <div class="info-block">
+                    <p><strong>Horário de funcionamento</strong></p>
+                    <p>Segunda a sexta: 07h às 19h<br>Sábado: 08h às 14h</p>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/place/Escola+T%C3%A9cnica+Rezende+Rammel/@-22.9101971,-43.2840206,21z/data=!4m6!3m5!1s0x997d98f6b78b59:0xd9bf782ff61f2dea!8m2!3d-22.9102336!4d-43.2840378!16s%2Fg%2F11c30t1049?hl=pt-BR&entry=ttu&g_ep=EgoyMDI1MDgwNS4wIKXMDSoASAFQAw%3D%3D" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{end}}
