@@ -37,7 +37,7 @@ func renderStaticPage(w http.ResponseWriter, page string) {
 func handleCourseDetail(w http.ResponseWriter, r *http.Request) {
 	slug := strings.TrimPrefix(r.URL.Path, "/cursos/")
 	contentFile := filepath.Join("templates", "curso_"+slug+".html")
-
+	
 	if _, err := os.Stat(contentFile); os.IsNotExist(err) {
 		http.NotFound(w, r)
 		return
@@ -88,18 +88,17 @@ func handleContactForm(w http.ResponseWriter, r *http.Request) {
 	name := r.FormValue("name")
 	email := r.FormValue("email")
 	phone := r.FormValue("phone")
-	interest := r.FormValue("interest") // ***** CORREÇÃO 1: Lendo o campo do curso *****
+	interest := r.FormValue("interest")
 	message := r.FormValue("message")
 
-	// --- CONFIGURAÇÃO DO EMAIL ---
-	from := "siteetrr@gmail.com"
-	password := "ofgx atcn eyqd broi"
-	to := "enzolpires@gmail.com"
+	// --- CONFIGURAÇÃO DO EMAIL (LENDO AS VARIÁVEIS DE AMBIENTE) ---
+	from := os.Getenv("EMAIL_USER")
+	password := os.Getenv("EMAIL_PASSWORD")
+	to := os.Getenv("EMAIL_RECIPIENT")
 
 	smtpHost := "smtp.gmail.com"
 	smtpPort := "587"
-
-	// ***** CORREÇÃO 2: Adicionando o campo do curso ao corpo do email *****
+	
 	emailBody := fmt.Sprintf("From: %s\nTo: %s\nSubject: Nova Mensagem do Site da Escola\n\nNome: %s\nEmail: %s\nTelefone: %s\nCurso de Interesse: %s\nMensagem:\n%s", from, to, name, email, phone, interest, message)
 
 	auth := smtp.PlainAuth("", from, password, smtpHost)
@@ -113,6 +112,7 @@ func handleContactForm(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/obrigado", http.StatusFound)
 }
 
+
 func main() {
 	fs := http.FileServer(http.Dir("./public"))
 	http.Handle("/public/", http.StripPrefix("/public/", fs))
@@ -122,12 +122,17 @@ func main() {
 	http.HandleFunc("/duvidas", func(w http.ResponseWriter, r *http.Request) { renderStaticPage(w, "duvidas.html") })
 	http.HandleFunc("/sobre", func(w http.ResponseWriter, r *http.Request) { renderStaticPage(w, "sobre.html") })
 	http.HandleFunc("/termos", func(w http.ResponseWriter, r *http.Request) { renderStaticPage(w, "termos.html") })
-	http.HandleFunc("/obrigado", func(w http.ResponseWriter, r *http.Request) { renderStaticPage(w, "obrigado.html") })
-
+    http.HandleFunc("/obrigado", func(w http.ResponseWriter, r *http.Request) { renderStaticPage(w, "obrigado.html") })
+	
 	http.HandleFunc("/cursos/", handleCourseDetail)
-
+	
 	http.HandleFunc("/enviar-contato", handleContactForm)
 
-	fmt.Println("Servidor iniciado! Acesse em seu navegador: http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	port := os.Getenv("PORT")
+    if port == "" {
+        port = "8080"
+    }
+
+	fmt.Println("Servidor iniciado na porta", port)
+	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
